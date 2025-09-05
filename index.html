@@ -1,0 +1,503 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>B2 English Reading Activity</title>\
+    <!-- Tailwind CSS -->\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <link rel="preconnect" href="https://fonts.googleapis.com">\
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\
+    <style>\
+        body \{\
+            font-family: 'Inter', sans-serif;\
+            background-color: #f3f4f6;\
+        \}\
+        .tab-button.active \{\
+            border-bottom: 2px solid #3b82f6;\
+            color: #3b82f6;\
+            font-weight: 600;\
+        \}\
+        .card-container \{\
+            perspective: 1000px;\
+        \}\
+        .card \{\
+            width: 100%;\
+            height: 100%;\
+            position: relative;\
+            transform-style: preserve-3d;\
+            transition: transform 0.6s;\
+            cursor: pointer;\
+        \}\
+        .card.flipped \{\
+            transform: rotateY(180deg);\
+        \}\
+        .card-face \{\
+            position: absolute;\
+            width: 100%;\
+            height: 100%;\
+            backface-visibility: hidden;\
+            display: flex;\
+            justify-content: center;\
+            align-items: center;\
+            border-radius: 0.75rem;\
+            padding: 1.5rem;\
+            text-align: center;\
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\
+        \}\
+        .card-front \{\
+            background-color: #ffffff;\
+            color: #1f2937;\
+        \}\
+        .card-back \{\
+            background-color: #e0f2fe;\
+            color: #0c4a6e;\
+            transform: rotateY(180deg);\
+        \}\
+    </style>\
+</head>\
+<body class="p-4 sm:p-8">\
+\
+<div id="app" class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-6 sm:p-10">\
+    <h1 class="text-3xl sm:text-4xl font-bold text-center text-gray-800 mb-6">B2 English Reading Activity</h1>\
+    <p class="text-center text-gray-500 mb-8">This interactive app includes a reading text, comprehension questions, vocabulary practice, and more to help you improve your English skills.</p>\
+\
+    <!-- Navigation Tabs -->\
+    <div class="flex justify-center flex-wrap gap-2 mb-8 border-b-2 border-gray-200">\
+        <button id="reading-tab" class="tab-button px-4 py-3 text-sm sm:text-base font-medium text-gray-500 rounded-t-lg transition-colors duration-200 hover:bg-gray-100 active">Reading</button>\
+        <button id="vocabulary-tab" class="tab-button px-4 py-3 text-sm sm:text-base font-medium text-gray-500 rounded-t-lg transition-colors duration-200 hover:bg-gray-100">Vocabulary</button>\
+        <button id="discussion-tab" class="tab-button px-4 py-3 text-sm sm:text-base font-medium text-gray-500 rounded-t-lg transition-colors duration-200 hover:bg-gray-100">Discussion</button>\
+        <button id="writing-tab" class="tab-button px-4 py-3 text-sm sm:text-base font-medium text-gray-500 rounded-t-lg transition-colors duration-200 hover:bg-gray-100">Writing</button>\
+        <button id="flip-cards-tab" class="tab-button px-4 py-3 text-sm sm:text-base font-medium text-gray-500 rounded-t-lg transition-colors duration-200 hover:bg-gray-100">Flip Cards</button>\
+    </div>\
+\
+    <!-- Main Content Area -->\
+    <div id="content-container">\
+\
+        <!-- Reading Section -->\
+        <div id="reading-section" class="tab-content">\
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Reading Comprehension: The Missing Locket</h2>\
+            <div class="prose max-w-none text-gray-700 leading-relaxed mb-6 p-4 bg-gray-50 rounded-lg">\
+                <p>Amelia had been looking for the vintage silver locket for weeks. She has searched through every box in the attic, but has found nothing. She was desperately worried that her grandmother's heirloom was lost forever. Although her brother Leo had promised to help, he had made a decision to leave town for a conference, so she was on her own. He hasn't even called since he left, which was unlike him. Amelia, however, had to stay focused.</p>\
+                <p>She has gone to the storage unit twice, and has asked the building manager about it. "They haven't seen anything," she told herself. "Either it's here, or it isn't." She has checked all the obvious places. Even though she felt exhausted, she knew she had to keep trying. She has already asked all of her friends, but they haven't seen it either. She has always been a person who finishes what she starts, and this was no different.</p>\
+                <p>As she was about to give up, she noticed a small, old book in the corner that she had never seen before. She has never read a book like it. Both she and Leo had always been interested in history, and the book was a historical journal. She opened it and there, pressed between two pages, was the locket. It had been there all along. Neither she nor Leo had ever thought to look inside the journal.</p>\
+            </div>\
+\
+            <h3 class="text-xl font-semibold mb-4 text-gray-700">Questions</h3>\
+            <form id="reading-questions-form" class="space-y-6">\
+                <!-- Question 1 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">1. Why was Amelia desperately worried?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q1" value="a" class="accent-blue-500"><span>a) Her brother had left town.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q1" value="b" class="accent-blue-500"><span>b) She has lost her grandmother's locket.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q1" value="c" class="accent-blue-500"><span>c) She had a fight with her brother.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 2 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">2. What does the sentence "He hasn't even called since he left" imply about Leo?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q2" value="a" class="accent-blue-500"><span>a) He usually calls Amelia often.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q2" value="b" class="accent-blue-500"><span>b) He has been too busy to call.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q2" value="c" class="accent-blue-500"><span>c) He is mad at Amelia.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 3 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">3. What decision has Leo made?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q3" value="a" class="accent-blue-500"><span>a) To help Amelia find the locket.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q3" value="b" class="accent-blue-500"><span>b) To leave town for a conference.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q3" value="c" class="accent-blue-500"><span>c) To stay home and not go to the conference.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 4 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">4. How many times has Amelia gone to the storage unit?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q4" value="a" class="accent-blue-500"><span>a) One time.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q4" value="b" class="accent-blue-500"><span>b) Three times.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q4" value="c" class="accent-blue-500"><span>c) Two times.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 5 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">5. Why didn't Amelia look in the journal before?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q5" value="a" class="accent-blue-500"><span>a) She hadn't seen it before.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q5" value="b" class="accent-blue-500"><span>b) She thought it was Leo's.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q5" value="c" class="accent-blue-500"><span>c) She had never read a book like it.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 6 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">6. How has Amelia demonstrated perseverance?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q6" value="a" class="accent-blue-500"><span>a) She asked her friends for help.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q6" value="b" class="accent-blue-500"><span>b) She has not given up on finding the locket.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q6" value="c" class="accent-blue-500"><span>c) She went to the conference with Leo.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 7 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">7. Which sentence best describes how Amelia felt while searching?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q7" value="a" class="accent-blue-500"><span>a) She felt relieved and calm.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q7" value="b" class="accent-blue-500"><span>b) She felt energetic and determined.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q7" value="c" class="accent-blue-500"><span>c) She felt tired but still had to continue.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 8 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">8. What did she and Leo have in common?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q8" value="a" class="accent-blue-500"><span>a) They were both looking for the locket.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q8" value="b" class="accent-blue-500"><span>b) They were both interested in history.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q8" value="c" class="accent-blue-500"><span>c) They were both at the conference.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 9 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">9. Which of the following is true according to the text?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q9" value="a" class="accent-blue-500"><span>a) The locket was inside a box in the attic.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q9" value="b" class="accent-blue-500"><span>b) Amelia had given up before she found the locket.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q9" value="c" class="accent-blue-500"><span>c) The locket was found in a historical journal.</span>\
+                    </label>\
+                </div>\
+                <!-- Question 10 -->\
+                <div class="p-4 border border-gray-200 rounded-lg">\
+                    <p class="font-medium mb-2">10. What does the word "heirloom" most likely mean in this context?</p>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q10" value="a" class="accent-blue-500"><span>a) A valuable object that has belonged to a family for several generations.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q10" value="b" class="accent-blue-500"><span>b) A special kind of flower.</span>\
+                    </label>\
+                    <label class="flex items-center space-x-2">\
+                        <input type="radio" name="q10" value="c" class="accent-blue-500"><span>c) A magical item from a story.</span>\
+                    </label>\
+                </div>\
+                <div class="flex justify-center">\
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-200">Check Answers</button>\
+                </div>\
+            </form>\
+            <div id="results-message" class="mt-4 p-4 rounded-lg text-center" style="display: none;"></div>\
+            <div id="answers-container" class="mt-8 p-6 bg-gray-100 rounded-lg" style="display: none;">\
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">Answer Key</h3>\
+                <ul class="list-disc list-inside space-y-2 text-gray-700">\
+                    <li>1. b) She has lost her grandmother's locket.</li>\
+                    <li>2. a) He usually calls Amelia often.</li>\
+                    <li>3. b) To leave town for a conference.</li>\
+                    <li>4. c) Two times.</li>\
+                    <li>5. a) She hadn't seen it before.</li>\
+                    <li>6. b) She has not given up on finding the locket.</li>\
+                    <li>7. c) She felt tired but still had to continue.</li>\
+                    <li>8. b) They were both interested in history.</li>\
+                    <li>9. c) The locket was found in a historical journal.</li>\
+                    <li>10. a) A valuable object that has belonged to a family for several generations.</li>\
+                </ul>\
+            </div>\
+        </div>\
+\
+        <!-- Vocabulary Section -->\
+        <div id="vocabulary-section" class="tab-content hidden">\
+            <h2 class="text-2xl font-semibold mb-6 text-gray-700">Vocabulary Practice</h2>\
+\
+            <!-- Vocabulary Matching -->\
+            <div class="mb-8">\
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">Match the Word with its Definition</h3>\
+                <div id="matching-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6">\
+                    <div id="words-container" class="space-y-4">\
+                        <div class="word-item bg-gray-100 p-4 rounded-lg cursor-grab active:cursor-grabbing" data-word="vintage">vintage</div>\
+                        <div class="word-item bg-gray-100 p-4 rounded-lg cursor-grab active:cursor-grabbing" data-word="heirloom">heirloom</div>\
+                        <div class="word-item bg-gray-100 p-4 rounded-lg cursor-grab active:cursor-grabbing" data-word="desperately">desperately</div>\
+                        <div class="word-item bg-gray-100 p-4 rounded-lg cursor-grab active:cursor-grabbing" data-word="focused">focused</div>\
+                        <div class="word-item bg-gray-100 p-4 rounded-lg cursor-grab active:cursor-grabbing" data-word="perseverance">perseverance</div>\
+                    </div>\
+                    <div id="definitions-container" class="space-y-4">\
+                        <div class="definition-item bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300" data-word="heirloom">A valuable object passed down through a family.</div>\
+                        <div class="definition-item bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300" data-word="vintage">Something from the past, typically of high quality.</div>\
+                        <div class="definition-item bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300" data-word="focused">Giving all your attention to a particular thing.</div>\
+                        <div class="definition-item bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300" data-word="perseverance">Continuing to do something despite difficulty.</div>\
+                        <div class="definition-item bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300" data-word="desperately">In a way that shows great need or desire.</div>\
+                    </div>\
+                </div>\
+            </div>\
+\
+            <!-- Fill in the Blanks -->\
+            <div>\
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">Fill in the Blanks</h3>\
+                <p class="mb-4 text-gray-700">Use the words from the list to complete the sentences below. Some words may be used more than once or not at all.</p>\
+                <div class="flex flex-wrap gap-2 mb-6">\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">desperately</span>\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">although</span>\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">however</span>\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">either</span>\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">even though</span>\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">nothing</span>\
+                    <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full text-sm">made a decision</span>\
+                </div>\
+                <form id="fill-blanks-form" class="space-y-4">\
+                    <p>1. He was <input type="text" data-answer="desperately" class="border rounded-md px-2 py-1"> looking for his keys.</p>\
+                    <p>2. <input type="text" data-answer="although" class="border rounded-md px-2 py-1"> it was raining, they went for a walk.</p>\
+                    <p>3. She <input type="text" data-answer="made a decision" class="border rounded-md px-2 py-1"> to quit her job and travel.</p>\
+                    <p>4. I can't find my phone. There is <input type="text" data-answer="nothing" class="border rounded-md px-2 py-1"> in my pockets.</p>\
+                    <p>5. He didn't study for the test. <input type="text" data-answer="however" class="border rounded-md px-2 py-1">, he got a good grade.</p>\
+                    <p>6. <input type="text" data-answer="even though" class="border rounded-md px-2 py-1"> she was tired, she kept working.</p>\
+                    <p>7. You can have <input type="text" data-answer="either" class="border rounded-md px-2 py-1"> cake or pie, but not both.</p>\
+                    <p>8. <input type="text" data-answer="although" class="border rounded-md px-2 py-1"> she felt sick, she went to school.</p>\
+                    <p>9. The cupboard was empty. There was <input type="text" data-answer="nothing" class="border rounded-md px-2 py-1"> inside.</p>\
+                    <p>10. She <input type="text" data-answer="made a decision" class="border rounded-md px-2 py-1"> to call a friend.</p>\
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-200">Check Answers</button>\
+                    <div id="blanks-results" class="mt-4 p-4 rounded-lg text-center" style="display: none;"></div>\
+                </form>\
+            </div>\
+        </div>\
+\
+        <!-- Discussion Section -->\
+        <div id="discussion-section" class="tab-content hidden">\
+            <h2 class="text-2xl font-semibold mb-6 text-gray-700">Discussion Exercise</h2>\
+            <div class="prose max-w-none text-gray-700 leading-relaxed p-4 bg-gray-50 rounded-lg">\
+                <p>Discuss the following questions with a partner or in a group. Use the vocabulary from the text and explain your reasoning clearly.</p>\
+                <ol class="list-decimal list-inside space-y-4 mt-4">\
+                    <li>How important is it for family members to support each other? Have you ever had to help a family member with a difficult task, even if you were busy?</li>\
+                    <li>Amelia shows great perseverance. What is a goal you have worked hard to achieve, even though it was difficult?</li>\
+                    <li>The locket was found in an unexpected place. Share a time when you found something you had lost in a surprising location.</li>\
+                </ol>\
+            </div>\
+        </div>\
+\
+        <!-- Writing Section -->\
+        <div id="writing-section" class="tab-content hidden">\
+            <h2 class="text-2xl font-semibold mb-6 text-gray-700">Writing Task</h2>\
+            <div class="prose max-w-none text-gray-700 leading-relaxed p-4 bg-gray-50 rounded-lg">\
+                <p>Write a short paragraph (80-100 words) about a time you were desperately worried about something and had to make a difficult decision. Include at least two of the following words: "however," "although," or "even though."</p>\
+                <h3 class="font-bold text-gray-800 mt-6 mb-2">Example:</h3>\
+                <div class="p-4 bg-gray-100 rounded-lg border-l-4 border-blue-400">\
+                    <p>I was desperately worried about my final exam results. I had studied for weeks, but the exam was much harder than I expected. Even though I felt confident about some questions, I had a feeling I hadn't passed. I made a decision to tell my parents the truth about how I felt. However, they were very supportive and told me that whatever the outcome, they would be proud of me for trying my best. It was a huge relief.</p>\
+                </div>\
+            </div>\
+        </div>\
+\
+        <!-- Flip Cards Section -->\
+        <div id="flip-cards-section" class="tab-content hidden">\
+            <h2 class="text-2xl font-semibold mb-6 text-gray-700">Flip Cards</h2>\
+            <p class="text-center text-gray-700 mb-6">Click on a card to see its definition or example.</p>\
+            <div id="flip-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">\
+                <!-- Cards will be dynamically added here -->\
+            </div>\
+        </div>\
+    </div>\
+</div>\
+\
+<script>\
+    document.addEventListener('DOMContentLoaded', () => \{\
+        const tabs = document.querySelectorAll('.tab-button');\
+        const contents = document.querySelectorAll('.tab-content');\
+        const readingForm = document.getElementById('reading-questions-form');\
+        const resultsMessage = document.getElementById('results-message');\
+        const answersContainer = document.getElementById('answers-container');\
+        const fillBlanksForm = document.getElementById('fill-blanks-form');\
+        const blanksResults = document.getElementById('blanks-results');\
+\
+        // Initial setup for tabs\
+        const showSection = (sectionId) => \{\
+            contents.forEach(content => content.classList.add('hidden'));\
+            document.getElementById(sectionId).classList.remove('hidden');\
+        \};\
+\
+        tabs.forEach(tab => \{\
+            tab.addEventListener('click', (e) => \{\
+                tabs.forEach(t => t.classList.remove('active'));\
+                e.target.classList.add('active');\
+                showSection(e.target.id.replace('-tab', '-section'));\
+            \});\
+        \});\
+\
+        // Reading Questions Logic\
+        const readingAnswers = \{\
+            q1: 'b', q2: 'a', q3: 'b', q4: 'c', q5: 'a', q6: 'b', q7: 'c', q8: 'b', q9: 'c', q10: 'a'\
+        \};\
+\
+        readingForm.addEventListener('submit', (e) => \{\
+            e.preventDefault();\
+            let correctCount = 0;\
+            const formData = new FormData(readingForm);\
+            for (const [key, value] of formData.entries()) \{\
+                if (readingAnswers[key] === value) \{\
+                    correctCount++;\
+                \}\
+            \}\
+            resultsMessage.textContent = `You got $\{correctCount\} out of 10 correct!`;\
+            if (correctCount === 10) \{\
+                resultsMessage.classList.remove('bg-red-200', 'text-red-800');\
+                resultsMessage.classList.add('bg-green-200', 'text-green-800');\
+            \} else \{\
+                resultsMessage.classList.remove('bg-green-200', 'text-green-800');\
+                resultsMessage.classList.add('bg-red-200', 'text-red-800');\
+            \}\
+            resultsMessage.style.display = 'block';\
+            answersContainer.style.display = 'block';\
+        \});\
+\
+        // Vocabulary Matching Logic (Drag and Drop)\
+        const wordsContainer = document.getElementById('words-container');\
+        const definitionsContainer = document.getElementById('definitions-container');\
+        let draggedItem = null;\
+\
+        wordsContainer.querySelectorAll('.word-item').forEach(item => \{\
+            item.setAttribute('draggable', true);\
+            item.addEventListener('dragstart', (e) => \{\
+                draggedItem = e.target;\
+                e.dataTransfer.setData('text/plain', e.target.dataset.word);\
+                setTimeout(() => \{\
+                    e.target.classList.add('opacity-50');\
+                \}, 0);\
+            \});\
+            item.addEventListener('dragend', (e) => \{\
+                e.target.classList.remove('opacity-50');\
+                draggedItem = null;\
+            \});\
+        \});\
+\
+        definitionsContainer.querySelectorAll('.definition-item').forEach(item => \{\
+            item.addEventListener('dragover', (e) => \{\
+                e.preventDefault();\
+            \});\
+            item.addEventListener('drop', (e) => \{\
+                e.preventDefault();\
+                const word = e.dataTransfer.getData('text/plain');\
+                if (word === e.target.dataset.word) \{\
+                    const wordElement = wordsContainer.querySelector(`[data-word="$\{word\}"]`);\
+                    e.target.textContent = wordElement.textContent;\
+                    e.target.classList.remove('border-dashed', 'border-gray-300');\
+                    e.target.classList.add('bg-green-100', 'text-green-800', 'border-green-300');\
+                    wordElement.style.display = 'none';\
+                \} else \{\
+                    e.target.classList.add('border-red-500');\
+                    setTimeout(() => \{\
+                        e.target.classList.remove('border-red-500');\
+                    \}, 1000);\
+                \}\
+            \});\
+        \});\
+\
+        // Fill in the Blanks Logic\
+        fillBlanksForm.addEventListener('submit', (e) => \{\
+            e.preventDefault();\
+            let allCorrect = true;\
+            fillBlanksForm.querySelectorAll('input[type="text"]').forEach(input => \{\
+                const answer = input.dataset.answer;\
+                const userGuess = input.value.trim().toLowerCase();\
+                if (userGuess === answer.toLowerCase()) \{\
+                    input.classList.remove('border-red-400');\
+                    input.classList.add('border-green-400');\
+                \} else \{\
+                    allCorrect = false;\
+                    input.classList.remove('border-green-400');\
+                    input.classList.add('border-red-400');\
+                \}\
+            \});\
+\
+            if (allCorrect) \{\
+                blanksResults.textContent = 'All answers are correct!';\
+                blanksResults.classList.remove('bg-red-200', 'text-red-800');\
+                blanksResults.classList.add('bg-green-200', 'text-green-800');\
+            \} else \{\
+                blanksResults.textContent = 'Some answers are incorrect. Please try again.';\
+                blanksResults.classList.remove('bg-green-200', 'text-green-800');\
+                blanksResults.classList.add('bg-red-200', 'text-red-800');\
+            \}\
+            blanksResults.style.display = 'block';\
+        \});\
+\
+        // Flip Cards Logic\
+        const flipCardsData = [\
+            \{ front: "made a decision", back: "past tense of 'make a decision', meaning to choose something after thinking about it." \},\
+            \{ front: "desperately", back: "in a way that shows great need or desire; feeling a sense of hopelessness." \},\
+            \{ front: "however", back: "used to introduce a statement that contrasts with something that has just been said." \},\
+            \{ front: "although", back: "used to mean 'in spite of the fact that' or 'even though'." \},\
+            \{ front: "even though", back: "similar to 'although'; used to show a contrast that is surprising." \},\
+            \{ front: "neither", back: "not one or the other of two things; used with 'nor'." \},\
+            \{ front: "both", back: "used to refer to two people or things together." \},\
+            \{ front: "either", back: "used before two or more possibilities to show that they are alternatives." \},\
+            \{ front: "nothing", back: "not anything; no single thing." \},\
+            \{ front: "perseverance", back: "continued effort to do or achieve something despite difficulties, failure, or opposition." \}\
+        ];\
+\
+        const flipCardsContainer = document.getElementById('flip-cards-container');\
+        flipCardsData.forEach(item => \{\
+            const cardHtml = `\
+                <div class="card-container h-48">\
+                    <div class="card">\
+                        <div class="card-face card-front shadow-lg">\
+                            <p class="font-bold text-lg">$\{item.front\}</p>\
+                        </div>\
+                        <div class="card-face card-back shadow-lg">\
+                            <p>$\{item.back\}</p>\
+                        </div>\
+                    </div>\
+                </div>\
+            `;\
+            const cardWrapper = document.createElement('div');\
+            cardWrapper.innerHTML = cardHtml;\
+            const cardElement = cardWrapper.querySelector('.card');\
+            cardElement.addEventListener('click', () => \{\
+                cardElement.classList.toggle('flipped');\
+            \});\
+            flipCardsContainer.appendChild(cardElement.parentNode);\
+        \});\
+\
+        showSection('reading-section');\
+    \});\
+</script>\
+\
+</body>\
+</html>\
+}
